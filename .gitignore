@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+*.local
+verification-shots
+test-results
+playwright-report
+.game-build-files.json
+*.tsbuildinfo
