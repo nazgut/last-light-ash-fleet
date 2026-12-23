@@ -1,15 +1,225 @@
-import{Fragment as T,jsx as e,jsxs as l}from"react/jsx-runtime";
-import{useEffect as f,useRef as g,useState as S}from"react";
-import{Award as N,Boxes as O,Crosshair as C,Droplets as R,Fuel as I,HeartPulse as U,LockKeyhole as E,Package as h,Pause as M,Play as k,RotateCcw as L,Shield as G,Users as x,Volume2 as w,VolumeX as A,Wind as z,Wrench as D,Zap as F}from"lucide-react";
-import{startGame as W,stopGame as $}from"@/game/boot";
-import{LEGACY_UNLOCKS as H,ROOM_DEFS as u,SPECIES as V,WEAPON_DEFS as p,xpForLevel as y}from"@/game/config";
-function Y(){const a=g(null),i=g(null),[t,s]=S(null),[n,r]=S(null);f(()=>{const c=a.current;if(c)return i.current=W(c,s),()=>{$(),i.current=null}},[]);const o=c=>{const m=i.current;m&&(c(m),s(m.simulation.snapshot()))},d=()=>{r(null),o(c=>c.start())},P=c=>r(m=>m===c?null:c);return l("div",{id:"game-root",children:[e("canvas",{id:"game-canvas",ref:a,"aria-label":"Last Light space combat game"}),e("div",{className:"scanlines"}),t&&l("div",{id:"ui-overlay",className:n?"panel-open":"",children:[(t.phase==="running"||t.phase==="paused"||t.phase==="event")&&e(K,{snapshot:t,panel:n,act:o,togglePanel:P,closePanel:()=>r(null)}),t.phase==="title"&&e(Z,{snapshot:t,start:d,act:o}),t.phase==="paused"&&e(q,{resume:()=>o(c=>c.togglePause()),restart:d}),t.phase==="event"&&t.event&&e("div",{className:"modal-backdrop","data-testid":"event-modal",children:l("section",{className:"event-card",children:[l("div",{className:"eyebrow",children:["RNG ENCOUNTER · SECTOR ",t.sector]}),e("h2",{children:t.event.title}),e("p",{children:t.event.body}),e("div",{className:"event-options",children:t.event.options.map(c=>l("button",{onClick:()=>o(m=>m.simulation.chooseEvent(c.id)),children:[e("span",{children:c.label}),e("small",{children:c.detail})]},c.id))})]})}),(t.phase==="gameover"||t.phase==="victory")&&e(Q,{snapshot:t,restart:d})]})]})}
-function K({snapshot:a,panel:i,act:t,togglePanel:s,closePanel:n}){const r=Math.min(100,a.route/a.routeGoal*100);return l(T,{children:[l("header",{className:"hud-top",children:[l("div",{className:"brand-mini",children:[e("span",{children:"LAST LIGHT"}),e("small",{children:"ASH FLEET"})]}),l("div",{className:"resource-bar",children:[e(v,{icon:e(U,{size:15}),label:"HULL",value:a.hull,max:a.maxHull,danger:!0}),e(v,{icon:e(I,{size:15}),label:"FUEL",value:a.fuel,max:120}),e(v,{icon:e(R,{size:15}),label:"WATER",value:a.water,max:120}),a.uiTier>=1&&e(v,{icon:e(z,{size:15}),label:"AIR",value:a.air,max:100}),a.uiTier>=1&&e(v,{icon:e(h,{size:15}),label:"FOOD",value:a.food,max:120}),a.shield>0&&e(v,{icon:e(G,{size:15}),label:"SHIELD",value:a.shield,max:a.maxShield})]}),l("div",{className:"top-actions",children:[e("button",{className:"icon-button","aria-label":"Toggle sound",onClick:()=>t(o=>o.toggleMute()),children:a.muted?e(A,{size:18}):e(w,{size:18})}),e("button",{className:"icon-button","aria-label":"Pause game",onClick:()=>t(o=>o.togglePause()),children:e(M,{size:18})})]})]}),l("section",{className:"route-strip",children:[l("div",{children:[e("span",{children:"ESCAPE VECTOR"}),l("strong",{children:["SECTOR ",a.sector,"/6"]})]}),l("div",{className:"route-track",children:[e("i",{style:{width:`${r}%`}}),e("b",{style:{left:`${r}%`}})]}),l("span",{children:[Math.max(0,Math.ceil(a.routeGoal-a.route))," AU TO JUMP GATE"]})]}),l("aside",{className:"threat-panel",children:[e("div",{className:"eyebrow",children:"PURSUIT SIGNAL"}),l("div",{className:`threat-value ${a.pursuit>70?"critical":""}`,children:[Math.round(a.pursuit),e("small",{children:"%"})]}),e("div",{className:"threat-track",children:e("i",{style:{width:`${a.pursuit}%`}})}),e("p",{children:a.pursuit>80?"Fleet firing range imminent":a.pursuit>50?"Hostile lock strengthening":"Signature partially masked"}),a.uiTier>=4&&l("div",{className:"intel",children:[l("span",{children:["HOSTILES ",e("b",{children:a.enemies.length})]}),l("span",{children:["KILLS ",e("b",{children:a.kills})]})]})]}),l("div",{className:"hud-bottom-left",children:[l("div",{className:"weapon-readout",children:[e(C,{size:17}),l("div",{children:[e("small",{children:"ACTIVE WEAPON"}),e("strong",{children:p[a.selectedWeapon].name})]}),e("kbd",{children:Object.keys(p).indexOf(a.selectedWeapon)+1})]}),l("div",{className:"control-hint",children:[l("span",{children:[e("kbd",{children:"WASD"})," FLY"]}),l("span",{children:[e("kbd",{children:"SHIFT"})," BOOST"]}),l("span",{children:[e("kbd",{children:"CLICK"})," FIRE"]}),l("span",{children:[e("kbd",{children:"ESC"})," PAUSE"]})]})]}),l("nav",{className:"dock","aria-label":"Ship management",children:[l("button",{disabled:a.uiTier<2,onClick:()=>s("ship"),className:i==="ship"?"active":"",children:[e(O,{size:19}),e("span",{children:"SHIP"}),e("small",{children:a.uiTier<2?`ONLINE ${b(2,a.time)}`:`${a.rooms.length} ROOMS`})]}),l("button",{disabled:a.uiTier<1,onClick:()=>s("crew"),className:i==="crew"?"active":"",children:[e(x,{size:19}),e("span",{children:"CREW"}),e("small",{children:a.uiTier<1?`ONLINE ${b(1,a.time)}`:`${a.crew.filter(o=>o.health>0).length} ABOARD`})]}),l("button",{disabled:a.uiTier<3,onClick:()=>s("weapons"),className:i==="weapons"?"active":"",children:[e(C,{size:19}),e("span",{children:"WEAPONS"}),e("small",{children:a.uiTier<3?`ONLINE ${b(3,a.time)}`:`${a.weapons.filter(o=>o.installed).length} INSTALLED`})]})]}),l("div",{className:"run-resources",children:[l("span",{children:[e(F,{size:14})," POWER ",l("b",{children:[a.powerUsed.toFixed(0),"/",a.powerCap.toFixed(0)]})]}),l("span",{children:[e(h,{size:14})," SCRAP ",e("b",{children:Math.floor(a.scrap)})]}),l("span",{children:["AMMO ",e("b",{children:Math.floor(a.ammo)})]})]}),a.notice&&e("div",{className:"notice",role:"status",children:a.notice}),a.uiTier>=4&&a.log.length>0&&e("div",{className:"event-log",children:a.log.slice(-2).map((o,d)=>e("p",{children:o},`${d}-${o}`))}),i&&e(B,{snapshot:a,panel:i,act:t,close:n})]})}
-function B({snapshot:a,panel:i,act:t,close:s}){return l("section",{className:"management-panel","data-testid":`${i}-panel`,children:[l("header",{children:[l("div",{children:[e("div",{className:"eyebrow",children:"SHIP OPERATIONS"}),e("h2",{children:i==="ship"?"Rooms & damage":i==="crew"?"Crew stations":"Weapon hardpoints"})]}),e("button",{className:"close-button",onClick:s,"aria-label":"Close panel",children:"×"})]}),l("div",{className:"panel-scroll",children:[i==="ship"&&e(X,{snapshot:a,act:t}),i==="crew"&&e(j,{snapshot:a,act:t}),i==="weapons"&&e(J,{snapshot:a,act:t})]})]})}
-function X({snapshot:a,act:i}){const t=new Set(a.rooms.map(s=>s.kind));return l(T,{children:[l("div",{className:"panel-summary",children:[l("span",{children:["Hull ",Math.ceil(a.hull),"/",a.maxHull]}),l("button",{disabled:a.scrap<12||a.hull>=a.maxHull,onClick:()=>i(s=>s.simulation.repairHull()),children:[e(D,{size:14})," Patch +20 · 12 scrap"]})]}),e("h3",{children:"INSTALLED"}),e("div",{className:"room-list",children:a.rooms.map(s=>{const n=u[s.kind],r=a.crew.find(o=>o.id===s.assignedCrew);return l("article",{className:`room-row ${s.damaged?"damaged":""}`,children:[e("i",{style:{background:n.color}}),l("div",{children:[e("strong",{children:n.name}),e("small",{children:s.damaged?"DAMAGED · OFFLINE":s.online?`${r?r.name:"Automatic"} · ONLINE`:"NO POWER · OFFLINE"})]}),s.damaged&&e("button",{disabled:a.scrap<8,onClick:()=>i(o=>o.simulation.repairRoom(s.id)),children:"Repair · 8"})]},s.id)})}),e("h3",{children:"FABRICATE"}),l("div",{className:"build-grid",children:[Object.keys(u).filter(s=>!t.has(s)).map(s=>{const n=u[s];return l("button",{disabled:a.scrap<n.cost,onClick:()=>i(r=>r.simulation.buildRoom(s)),children:[e("strong",{children:n.name}),e("small",{children:n.description}),l("span",{children:[n.cost," SCRAP · ",n.power," POWER"]})]},s)}),t.size===Object.keys(u).length&&e("p",{className:"empty-note",children:"Every available room has been fabricated."})]})]})}
-function j({snapshot:a,act:i}){return e("div",{className:"crew-list",children:a.crew.map(t=>e(_,{member:t,snapshot:a,act:i},t.id))})}function _({member:a,snapshot:i,act:t}){const s=V[a.species],n=a.assignment?u[a.assignment].skill:null,r=n?a.skills[n]:null;return l("article",{className:`crew-card ${a.health<=0?"dead":""}`,children:[l("div",{className:"crew-ident",children:[e("span",{className:"crew-avatar",style:{borderColor:s.color,color:s.color},children:a.name.split(" ").map(o=>o[0]).join("")}),l("div",{children:[e("strong",{children:a.name}),l("small",{style:{color:s.color},children:[s.name," · ",s.trait]})]}),l("b",{children:[Math.ceil(a.health)," HP"]})]}),e("p",{children:s.description}),l("label",{children:["ASSIGNED STATION",l("select",{disabled:a.health<=0,value:a.assignment??"",onChange:o=>t(d=>d.simulation.assignCrew(a.id,o.target.value||null)),children:[e("option",{value:"",children:"Unassigned"}),i.rooms.map(o=>e("option",{value:o.kind,children:u[o.kind].name},o.id))]})]}),i.uiTier>=3&&n&&r&&l("div",{className:"skill-line",children:[l("span",{children:[n.toUpperCase()," · LEVEL ",r.level]}),l("span",{children:[Math.floor(r.xp),"/",y(r.level)," XP"]}),e("div",{children:e("i",{style:{width:`${Math.min(100,r.xp/y(r.level)*100)}%`}})})]}),i.uiTier<3&&l("small",{className:"locked-line",children:[e(E,{size:12})," Skill telemetry online at ",b(3,i.time)]})]})}
-function J({snapshot:a,act:i}){return e("div",{className:"weapon-grid",children:Object.keys(p).map((t,s)=>{const n=p[t],r=a.weapons.find(d=>d.id===t),o=a.meta.level<n.unlockLevel;return l("article",{className:a.selectedWeapon===t?"selected":"",children:[l("div",{className:"weapon-number",children:["0",s+1]}),e("div",{className:"eyebrow",children:n.ammo?`${n.ammo} AMMO / SHOT`:"ENERGY WEAPON"}),e("h3",{children:n.name}),e("p",{children:n.description}),l("div",{className:"weapon-stats",children:[l("span",{children:["DMG ",e("b",{children:n.damage})]}),l("span",{children:["CYCLE ",l("b",{children:[n.cooldown,"s"]})]})]}),o?l("button",{disabled:!0,children:[e(E,{size:14})," LEGACY LEVEL ",n.unlockLevel]}):r.installed?e("button",{disabled:a.selectedWeapon===t,onClick:()=>i(d=>d.simulation.selectWeapon(t)),children:a.selectedWeapon===t?"SELECTED":`SELECT · ${s+1}`}):l("button",{disabled:a.scrap<n.scrapCost,onClick:()=>i(d=>d.simulation.installWeapon(t)),children:["INSTALL · ",n.scrapCost," SCRAP"]})]},t)})})}
-function Z({snapshot:a,start:i,act:t}){return l("main",{className:"title-screen",children:[l("div",{className:"title-copy",children:[e("div",{className:"eyebrow",children:"A SURVIVAL ROGUELITE"}),l("h1",{children:["LAST LIGHT",e("span",{children:"ASH FLEET"})]}),e("p",{className:"title-lede",children:"Your armada is gone. Your ship is burning. Six hostile sectors stand between the last survivors and a jump gate."}),l("button",{className:"primary-button",onClick:i,"data-testid":"start-game",children:[e(k,{size:18,fill:"currentColor"})," BEGIN ESCAPE ",e("kbd",{children:"SPACE"})]}),l("div",{className:"title-controls",children:[l("span",{children:["WASD ",e("b",{children:"Flight"})]}),l("span",{children:["MOUSE ",e("b",{children:"Aim"})]}),l("span",{children:["CLICK ",e("b",{children:"Fire"})]})]}),e("p",{className:"local-note",children:"Permadeath earns Legacy XP. Progress is saved in this browser."})]}),l("aside",{className:"title-status",children:[l("div",{className:"status-tag",children:[e("i",{})," DISTRESS CHANNEL OPEN"]}),l("div",{className:"ship-schematic",children:[e("div",{className:"schematic-ship",children:"▶"}),e("span",{className:"damage-node one"}),e("span",{className:"damage-node two"}),l("div",{className:"schematic-label",children:["FSV–09 · CINDER",e("br",{}),e("b",{children:"HULL INTEGRITY 62%"})]})]}),a.meta.runs===0?l("div",{className:"first-run-brief",children:[e("span",{children:"01"}),e("p",{children:"Keep the crew supplied. Salvage what you can. Every escape attempt strengthens the next."})]}):l("div",{className:"legacy-summary",children:[e("div",{className:"eyebrow",children:"LEGACY RECORD"}),l("div",{className:"legacy-numbers",children:[l("span",{children:[e("b",{children:a.meta.level}),"LEVEL"]}),l("span",{children:[e("b",{children:a.meta.xp}),"LEGACY XP"]}),l("span",{children:[e("b",{children:a.meta.bestDistance.toFixed(0)}),"BEST AU"]})]}),e("div",{className:"unlock-list",children:H.map(s=>l("div",{className:a.meta.level>=s.level?"unlocked":"locked",children:[a.meta.level>=s.level?e(N,{size:15}):e(E,{size:15}),l("span",{children:[e("strong",{children:s.name}),e("small",{children:s.description})]}),l("b",{children:["LV ",s.level]})]},s.id))})]}),l("div",{className:"title-footer",children:[l("span",{children:[a.meta.runs," RUNS · ",a.meta.victories," ESCAPES"]}),e("button",{className:"icon-button","aria-label":"Toggle sound",onClick:()=>t(s=>s.toggleMute()),children:a.muted?e(A,{size:18}):e(w,{size:18})})]})]})]})}
-function q({resume:a,restart:i}){return e("div",{className:"modal-backdrop",children:l("section",{className:"pause-card",children:[e("div",{className:"eyebrow",children:"SIMULATION SUSPENDED"}),e("h2",{children:"Drift. Breathe. Decide."}),e("p",{children:"Combat and consumption are paused."}),l("button",{className:"primary-button",onClick:a,children:[e(k,{size:17})," RESUME ",e("kbd",{children:"ESC"})]}),l("button",{className:"text-button",onClick:i,children:[e(L,{size:15})," Abandon and restart"]})]})})}
-function Q({snapshot:a,restart:i}){const t=a.phase==="victory",s=a.rewards;return e("div",{className:`modal-backdrop end-backdrop ${t?"victory":"defeat"}`,"data-testid":t?"victory-screen":"gameover-screen",children:l("section",{className:"end-card",children:[e("div",{className:"eyebrow",children:t?"JUMP SIGNATURE CONFIRMED":"DISTRESS SIGNAL LOST"}),e("h2",{children:t?"The last light escapes.":"Another ghost joins the fleet."}),e("p",{children:t?"The gate collapses behind you. For the first time since the battle, there is a tomorrow.":"The run ends, but its schematics, records and hard-earned experience survive."}),l("div",{className:"reward-xp",children:[e(N,{size:26}),l("span",{children:[e("small",{children:"LEGACY EXPERIENCE"}),l("strong",{children:["+",s?.earnedXp??0," XP"]})]})]}),l("div",{className:"end-stats",children:[l("span",{children:[e("b",{children:s?.distance.toFixed(0)}),"AU TRAVELLED"]}),l("span",{children:[e("b",{children:s?.kills}),"HOSTILES DOWN"]}),l("span",{children:[e("b",{children:a.meta.level}),"LEGACY LEVEL"]})]}),s&&s.newUnlocks.length>0&&l("div",{className:"new-unlocks",children:[e("small",{children:"NEW PERMANENT UNLOCKS"}),s.newUnlocks.map(n=>l("strong",{children:[e(N,{size:15})," ",n]},n))]}),l("button",{className:"primary-button",onClick:i,children:[e(L,{size:17})," FLY AGAIN ",e("kbd",{children:"SPACE"})]}),e("small",{className:"local-note",children:"A new seed changes encounters, enemies, salvage and species."})]})})}
-function v({icon:a,label:i,value:t,max:s,danger:n=!1}){const r=Math.max(0,Math.min(100,t/s*100)),o=r<25;return l("div",{className:`meter ${n&&o?"low":""}`,title:`${i}: ${Math.ceil(t)} / ${s}`,children:[l("div",{children:[a,e("span",{children:i}),e("b",{children:Math.ceil(t)})]}),e("div",{className:"meter-track",children:e("i",{style:{width:`${r}%`}})})]})}function b(a,i){return`00:${Math.max(0,Math.ceil(a*18-i)).toString().padStart(2,"0")}`}export{Y as default};
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Award, Boxes, Crosshair, Droplets, Fuel, HeartPulse, LockKeyhole, Package, Pause,
+  Play, RotateCcw, Shield, Users, Volume2, VolumeX, Wind, Wrench, Zap,
+} from "lucide-react";
+import { startGame, stopGame, type GameController } from "@/game/boot";
+import { LEGACY_UNLOCKS, WEAPON_DEFS } from "@/game/config";
+import type { UiSnapshot, WeaponId } from "@/game/types";
+import ShipDeck from "./ShipDeck";
+
+type Panel = "ship" | "crew" | "weapons" | null;
+
+export default function Home() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const controllerRef = useRef<GameController | null>(null);
+  const [snapshot, setSnapshot] = useState<UiSnapshot | null>(null);
+  const [panel, setPanel] = useState<Panel>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    controllerRef.current = startGame(canvas, setSnapshot);
+    return () => { stopGame(); controllerRef.current = null; };
+  }, []);
+
+  const act = (action: (controller: GameController) => void) => {
+    const controller = controllerRef.current;
+    if (!controller) return;
+    action(controller);
+    setSnapshot(controller.simulation.snapshot());
+  };
+  const start = () => { setPanel(null); act((controller) => controller.start()); };
+  const togglePanel = (next: Exclude<Panel, null>) => setPanel((current) => current === next ? null : next);
+
+  return (
+    <div id="game-root">
+      <canvas id="game-canvas" ref={canvasRef} aria-label="Last Light space combat game" />
+      <div className="scanlines" />
+      {snapshot && (
+        <div id="ui-overlay" className={panel ? "panel-open" : ""}>
+          {(snapshot.phase === "running" || snapshot.phase === "paused" || snapshot.phase === "event") && (
+            <GameHud snapshot={snapshot} panel={panel} act={act} togglePanel={togglePanel} closePanel={() => setPanel(null)} />
+          )}
+          {snapshot.phase === "title" && <TitleScreen snapshot={snapshot} start={start} act={act} />}
+          {snapshot.phase === "paused" && <PauseOverlay resume={() => act((controller) => controller.togglePause())} restart={start} />}
+          {snapshot.phase === "event" && snapshot.event && (
+            <div className="modal-backdrop" data-testid="event-modal">
+              <section className="event-card">
+                <div className="eyebrow">RNG ENCOUNTER · SECTOR {snapshot.sector}</div>
+                <h2>{snapshot.event.title}</h2>
+                <p>{snapshot.event.body}</p>
+                <div className="event-options">
+                  {snapshot.event.options.map((option) => (
+                    <button key={option.id} onClick={() => act((controller) => controller.simulation.chooseEvent(option.id))}>
+                      <span>{option.label}</span><small>{option.detail}</small>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </div>
+          )}
+          {(snapshot.phase === "gameover" || snapshot.phase === "victory") && <EndScreen snapshot={snapshot} restart={start} />}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function GameHud({ snapshot, panel, act, togglePanel, closePanel }: {
+  snapshot: UiSnapshot;
+  panel: Panel;
+  act: (action: (controller: GameController) => void) => void;
+  togglePanel: (panel: Exclude<Panel, null>) => void;
+  closePanel: () => void;
+}) {
+  const routePercent = Math.min(100, snapshot.route / snapshot.routeGoal * 100);
+  return (
+    <>
+      <header className="hud-top">
+        <div className="brand-mini"><span>LAST LIGHT</span><small>ASH FLEET</small></div>
+        <div className="resource-bar">
+          <Meter icon={<HeartPulse size={15} />} label="HULL" value={snapshot.hull} max={snapshot.maxHull} danger />
+          <Meter icon={<Fuel size={15} />} label="FUEL" value={snapshot.fuel} max={120} />
+          <Meter icon={<Droplets size={15} />} label="WATER" value={snapshot.water} max={120} />
+          {snapshot.uiTier >= 1 && <Meter icon={<Wind size={15} />} label="AIR" value={snapshot.air} max={100} />}
+          {snapshot.uiTier >= 1 && <Meter icon={<Package size={15} />} label="FOOD" value={snapshot.food} max={120} />}
+          {snapshot.shield > 0 && <Meter icon={<Shield size={15} />} label="SHIELD" value={snapshot.shield} max={snapshot.maxShield} />}
+        </div>
+        <div className="top-actions">
+          <button className="icon-button" aria-label="Toggle sound" onClick={() => act((controller) => controller.toggleMute())}>{snapshot.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
+          <button className="icon-button" aria-label="Pause game" onClick={() => act((controller) => controller.togglePause())}><Pause size={18} /></button>
+        </div>
+      </header>
+
+      <section className="route-strip">
+        <div><span>ESCAPE VECTOR</span><strong>SECTOR {snapshot.sector}/6</strong></div>
+        <div className="route-track"><i style={{ width: `${routePercent}%` }} /><b style={{ left: `${routePercent}%` }} /></div>
+        <span>{Math.max(0, Math.ceil(snapshot.routeGoal - snapshot.route))} AU TO JUMP GATE</span>
+      </section>
+
+      <aside className="threat-panel">
+        <div className="eyebrow">PURSUIT SIGNAL</div>
+        <div className={`threat-value ${snapshot.pursuit > 70 ? "critical" : ""}`}>{Math.round(snapshot.pursuit)}<small>%</small></div>
+        <div className="threat-track"><i style={{ width: `${snapshot.pursuit}%` }} /></div>
+        <p>{snapshot.pursuit > 80 ? "Fleet firing range imminent" : snapshot.pursuit > 50 ? "Hostile lock strengthening" : "Signature partially masked"}</p>
+        {snapshot.uiTier >= 4 && <div className="intel"><span>HOSTILES <b>{snapshot.enemies.length}</b></span><span>KILLS <b>{snapshot.kills}</b></span></div>}
+      </aside>
+
+      {!panel && <ShipDeck snapshot={snapshot} act={act} compact onExpand={() => togglePanel("ship")} />}
+
+      <div className="hud-bottom-left">
+        <div className="weapon-readout"><Crosshair size={17} /><div><small>ACTIVE WEAPON</small><strong>{WEAPON_DEFS[snapshot.selectedWeapon].name}</strong></div><kbd>{Object.keys(WEAPON_DEFS).indexOf(snapshot.selectedWeapon) + 1}</kbd></div>
+        <div className="control-hint"><span><kbd>WASD</kbd> FLY</span><span><kbd>SHIFT</kbd> BOOST</span><span><kbd>CLICK</kbd> FIRE</span><span><kbd>ESC</kbd> PAUSE</span></div>
+      </div>
+
+      <nav className="dock" aria-label="Ship management">
+        <button onClick={() => togglePanel("ship")} className={panel === "ship" ? "active" : ""}>
+          <Boxes size={19} /><span>SHIP DECK</span><small>{snapshot.rooms.length} ROOMS · LIVE</small>
+        </button>
+        <button onClick={() => togglePanel("crew")} className={panel === "crew" ? "active" : ""}>
+          <Users size={19} /><span>CREW</span><small>{snapshot.crew.filter((member) => member.health > 0).length} ABOARD · COMMAND</small>
+        </button>
+        <button disabled={snapshot.uiTier < 3} onClick={() => togglePanel("weapons")} className={panel === "weapons" ? "active" : ""}>
+          <Crosshair size={19} /><span>WEAPONS</span><small>{snapshot.uiTier < 3 ? `ONLINE ${timeUntil(3, snapshot.time)}` : `${snapshot.weapons.filter((weapon) => weapon.installed).length} INSTALLED`}</small>
+        </button>
+      </nav>
+
+      <div className="run-resources">
+        <span><Zap size={14} /> POWER <b>{snapshot.powerUsed.toFixed(0)}/{snapshot.powerCap.toFixed(0)}</b></span>
+        <span><Package size={14} /> SCRAP <b>{Math.floor(snapshot.scrap)}</b></span>
+        <span>AMMO <b>{Math.floor(snapshot.ammo)}</b></span>
+      </div>
+
+      {snapshot.notice && <div className="notice" role="status">{snapshot.notice}</div>}
+      {snapshot.uiTier >= 4 && snapshot.log.length > 0 && <div className="event-log">{snapshot.log.slice(-2).map((line, index) => <p key={`${index}-${line}`}>{line}</p>)}</div>}
+      {panel && <ManagementPanel snapshot={snapshot} panel={panel} act={act} close={closePanel} />}
+    </>
+  );
+}
+
+function ManagementPanel({ snapshot, panel, act, close }: {
+  snapshot: UiSnapshot;
+  panel: Exclude<Panel, null>;
+  act: (action: (controller: GameController) => void) => void;
+  close: () => void;
+}) {
+  return (
+    <section className="management-panel" data-testid={`${panel}-panel`}>
+      <header><div><div className="eyebrow">SHIP OPERATIONS</div><h2>{panel === "ship" ? "Deck plan & construction" : panel === "crew" ? "Crew command" : "Weapon hardpoints"}</h2></div><button className="close-button" onClick={close} aria-label="Close panel">×</button></header>
+      <div className="panel-scroll">
+        {(panel === "ship" || panel === "crew") && <ShipDeck snapshot={snapshot} act={act} />}
+        {panel === "weapons" && <WeaponsPanel snapshot={snapshot} act={act} />}
+      </div>
+    </section>
+  );
+}
+
+function WeaponsPanel({ snapshot, act }: { snapshot: UiSnapshot; act: (action: (controller: GameController) => void) => void }) {
+  return <div className="weapon-grid">{(Object.keys(WEAPON_DEFS) as WeaponId[]).map((id, index) => {
+    const def = WEAPON_DEFS[id];
+    const state = snapshot.weapons.find((weapon) => weapon.id === id)!;
+    const locked = snapshot.meta.level < def.unlockLevel;
+    return <article key={id} className={snapshot.selectedWeapon === id ? "selected" : ""}>
+      <div className="weapon-number">0{index + 1}</div><div className="eyebrow">{def.ammo ? `${def.ammo} AMMO / SHOT` : "ENERGY WEAPON"}</div><h3>{def.name}</h3><p>{def.description}</p>
+      <div className="weapon-stats"><span>DMG <b>{def.damage}</b></span><span>CYCLE <b>{def.cooldown}s</b></span></div>
+      {locked ? <button disabled><LockKeyhole size={14} /> LEGACY LEVEL {def.unlockLevel}</button> : state.installed ? <button disabled={snapshot.selectedWeapon === id} onClick={() => act((controller) => controller.simulation.selectWeapon(id))}>{snapshot.selectedWeapon === id ? "SELECTED" : `SELECT · ${index + 1}`}</button> : <button disabled={snapshot.scrap < def.scrapCost} onClick={() => act((controller) => controller.simulation.installWeapon(id))}>INSTALL · {def.scrapCost} SCRAP</button>}
+    </article>;
+  })}</div>;
+}
+
+function TitleScreen({ snapshot, start, act }: { snapshot: UiSnapshot; start: () => void; act: (action: (controller: GameController) => void) => void }) {
+  return <main className="title-screen">
+    <div className="title-copy">
+      <div className="eyebrow">A SURVIVAL ROGUELITE</div>
+      <h1>LAST LIGHT<span>ASH FLEET</span></h1>
+      <p className="title-lede">Your armada is gone. Your ship is burning. Six hostile sectors stand between the last survivors and a jump gate.</p>
+      <button className="primary-button" onClick={start} data-testid="start-game"><Play size={18} fill="currentColor" /> BEGIN ESCAPE <kbd>SPACE</kbd></button>
+      <div className="title-controls"><span>WASD <b>Flight</b></span><span>MOUSE <b>Aim</b></span><span>CLICK <b>Fire</b></span></div>
+      <p className="local-note">Permadeath earns Legacy XP. Progress is saved in this browser.</p>
+    </div>
+    <aside className="title-status">
+      <div className="status-tag"><i /> DISTRESS CHANNEL OPEN</div>
+      <div className="ship-schematic"><div className="schematic-ship">▶</div><span className="damage-node one" /><span className="damage-node two" /><div className="schematic-label">FSV–09 · CINDER<br /><b>HULL INTEGRITY 62%</b></div></div>
+      {snapshot.meta.runs === 0 ? <div className="first-run-brief"><span>01</span><p>Keep the crew supplied. Salvage what you can. Every escape attempt strengthens the next.</p></div> : <div className="legacy-summary">
+        <div className="eyebrow">LEGACY RECORD</div><div className="legacy-numbers"><span><b>{snapshot.meta.level}</b>LEVEL</span><span><b>{snapshot.meta.xp}</b>LEGACY XP</span><span><b>{snapshot.meta.bestDistance.toFixed(0)}</b>BEST AU</span></div>
+        <div className="unlock-list">{LEGACY_UNLOCKS.map((unlock) => <div key={unlock.id} className={snapshot.meta.level >= unlock.level ? "unlocked" : "locked"}>{snapshot.meta.level >= unlock.level ? <Award size={15} /> : <LockKeyhole size={15} />}<span><strong>{unlock.name}</strong><small>{unlock.description}</small></span><b>LV {unlock.level}</b></div>)}</div>
+      </div>}
+      <div className="title-footer"><span>{snapshot.meta.runs} RUNS · {snapshot.meta.victories} ESCAPES</span><button className="icon-button" aria-label="Toggle sound" onClick={() => act((controller) => controller.toggleMute())}>{snapshot.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button></div>
+    </aside>
+  </main>;
+}
+
+function PauseOverlay({ resume, restart }: { resume: () => void; restart: () => void }) {
+  return <div className="modal-backdrop"><section className="pause-card"><div className="eyebrow">SIMULATION SUSPENDED</div><h2>Drift. Breathe. Decide.</h2><p>Combat and consumption are paused.</p><button className="primary-button" onClick={resume}><Play size={17} /> RESUME <kbd>ESC</kbd></button><button className="text-button" onClick={restart}><RotateCcw size={15} /> Abandon and restart</button></section></div>;
+}
+
+function EndScreen({ snapshot, restart }: { snapshot: UiSnapshot; restart: () => void }) {
+  const victory = snapshot.phase === "victory";
+  const rewards = snapshot.rewards;
+  return <div className={`modal-backdrop end-backdrop ${victory ? "victory" : "defeat"}`} data-testid={victory ? "victory-screen" : "gameover-screen"}>
+    <section className="end-card">
+      <div className="eyebrow">{victory ? "JUMP SIGNATURE CONFIRMED" : "DISTRESS SIGNAL LOST"}</div>
+      <h2>{victory ? "The last light escapes." : "Another ghost joins the fleet."}</h2>
+      <p>{victory ? "The gate collapses behind you. For the first time since the battle, there is a tomorrow." : "The run ends, but its schematics, records and hard-earned experience survive."}</p>
+      <div className="reward-xp"><Award size={26} /><span><small>LEGACY EXPERIENCE</small><strong>+{rewards?.earnedXp ?? 0} XP</strong></span></div>
+      <div className="end-stats"><span><b>{rewards?.distance.toFixed(0)}</b>AU TRAVELLED</span><span><b>{rewards?.kills}</b>HOSTILES DOWN</span><span><b>{snapshot.meta.level}</b>LEGACY LEVEL</span></div>
+      {rewards && rewards.newUnlocks.length > 0 && <div className="new-unlocks"><small>NEW PERMANENT UNLOCKS</small>{rewards.newUnlocks.map((name) => <strong key={name}><Award size={15} /> {name}</strong>)}</div>}
+      <button className="primary-button" onClick={restart}><RotateCcw size={17} /> FLY AGAIN <kbd>SPACE</kbd></button>
+      <small className="local-note">A new seed changes encounters, enemies, salvage and species.</small>
+    </section>
+  </div>;
+}
+
+function Meter({ icon, label, value, max, danger = false }: { icon: ReactNode; label: string; value: number; max: number; danger?: boolean }) {
+  const percent = Math.max(0, Math.min(100, value / max * 100));
+  const low = percent < 25;
+  return <div className={`meter ${danger && low ? "low" : ""}`} title={`${label}: ${Math.ceil(value)} / ${max}`}>
+    <div>{icon}<span>{label}</span><b>{Math.ceil(value)}</b></div><div className="meter-track"><i style={{ width: `${percent}%` }} /></div>
+  </div>;
+}
+
+function timeUntil(tier: number, time: number): string {
+  const seconds = Math.max(0, Math.ceil(tier * 18 - time));
+  return `00:${seconds.toString().padStart(2, "0")}`;
+}
